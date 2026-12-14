@@ -243,6 +243,22 @@ function tick(force = false) {
   renderEta(t);
 }
 
+// 綠線上每隔一段放一個箭頭，亮度依序往前傳，看起來像往前流動（縮放時重算間距）
+function drawArrows(lls) {
+  const pts = lls.map((p) => map.latLngToLayerPoint(p)), GAP = 30, MAX = 160;
+  let carry = GAP / 2, k = 0;
+  for (let i = 1; i < pts.length && k < MAX; i++) {
+    const a = pts[i - 1], b = pts[i], len = a.distanceTo(b);
+    const ang = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
+    for (let d = carry; d < len && k < MAX; d += GAP, k++) {
+      const ll = map.layerPointToLatLng([a.x + (b.x - a.x) * d / len, a.y + (b.y - a.y) * d / len]);
+      L.marker(ll, { pane: "route", interactive: false, keyboard: false,
+        icon: icon(`<div class="arrow" style="transform:rotate(${ang.toFixed(1)}deg)"><i style="animation-delay:${(k * 0.12).toFixed(2)}s"></i></div>`) }).addTo(routeLayer);
+    }
+    carry = (carry - len) % GAP; if (carry < 0) carry += GAP;
+  }
+}
+
 // 路線分三段：開過的不畫；卡車到下一站＝行進中（流動虛線，每秒跟著卡車更新）；
 // 下一站到你這站＝發光綠線；你這站之後＝淡綠線
 let curLine = null, curGlow = null;
@@ -259,8 +275,9 @@ function drawRoute(t) {
   if (after.length > 1) L.polyline(after, { ...opt, color: green, weight: 5, opacity: 0.28 }).addTo(routeLayer);
   const ahead = ll.slice(nxt, selIdx + 1);
   if (ahead.length > 1) {
-    L.polyline(ahead, { ...opt, color: green, weight: 18, opacity: 0.18 }).addTo(routeLayer);
+    L.polyline(ahead, { ...opt, color: green, weight: 20, opacity: 0.2, className: "breath" }).addTo(routeLayer);
     L.polyline(ahead, { ...opt, color: green, weight: 7, opacity: 1, className: "glow" }).addTo(routeLayer);
+    drawArrows(ahead);
   }
   if (t.state !== "wait" && nxt <= last) {
     const seg = [t.pos, ll[nxt]];

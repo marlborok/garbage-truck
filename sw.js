@@ -1,5 +1,5 @@
 // 離線也能打開：網頁本身先用快取；資料與程式優先抓新的，失敗才用快取
-const CACHE = "pupu-v11";
+const CACHE = "pupu-v12";
 const CORE = ["./", "index.html", "style.css", "app.js", "data/index.json", "data/stores.json", "icons/brands/711.svg", "icons/brands/fami.svg", "icons/brands/ok.svg", "icons/truck-iso.png", "icons/props/bag-black.png", "icons/props/bag-beige.png", "icons/props/bin-recycle.png", "icons/props/bin-food.png", "icons/props/person-bag.png", "icons/props/person-bucket.png", "manifest.webmanifest", "icons/icon.svg",
   "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css", "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"];
 

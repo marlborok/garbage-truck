@@ -164,3 +164,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .scene { position: relative; }
 .scene img { position: absolute; transform: translate(-50%, -100%); filter: drop-shadow(0 2px 2px rgba(0,0,0,.45)); animation: pop .35s ease-out both; }
 @keyframes pop { from { opacity: 0; transform: translate(-50%, -80%) scale(.6); } }
+
+/* 接下來的路線：光暈呼吸＋箭頭依序亮起往前傳 */
+.leaflet-pane path.breath { animation: breath 2.4s ease-in-out infinite; }
+@keyframes breath { 0%, 100% { stroke-opacity: .1; } 50% { stroke-opacity: .38; } }
+.arrow { position: absolute; width: 0; height: 0; }
+.arrow i {
+  position: absolute; left: -6px; top: -5px; width: 9px; height: 9px;
+  border-top: 3px solid #f4fff6; border-right: 3px solid #f4fff6; transform: rotate(45deg);
+  filter: drop-shadow(0 0 1px rgba(0,0,0,.6)); opacity: .3; animation: chase 1.8s linear infinite both;
+}
+@keyframes chase { 0% { opacity: 1; } 35% { opacity: .3; } 100% { opacity: .3; } }
