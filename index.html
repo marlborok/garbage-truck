@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>噗噗來了｜雙北垃圾車時間</title>
+<meta name="description" content="打開就知道附近的垃圾車幾點來。臺北市、新北市的清運點。">
+<meta name="theme-color" content="#14181d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="噗噗來了">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Noto+Sans+TC:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="map" role="application" aria-label="附近的垃圾車地圖"></div>
+
+<header class="top">
+  <form class="search" id="search" autocomplete="off">
+    <input id="q" type="search" placeholder="輸入地點，例如：林口長庚、中山區南京東路" enterkeyhint="search" aria-label="輸入地點">
+    <button class="btn" type="submit" aria-label="搜尋">搜尋</button>
+  </form>
+  <ul class="results" id="results" hidden></ul>
+</header>
+
+<div class="tools">
+  <button id="locate" class="btn round" aria-label="回到我的位置">◎</button>
+  <button id="zin" class="btn round" aria-label="放大">＋</button>
+  <button id="zout" class="btn round" aria-label="縮小">－</button>
+</div>
+
+<main id="sheet" class="sheet">
+  <button class="grip" id="grip" aria-label="展開或收合列表"><span></span></button>
+  <section class="eta" id="eta">
+    <div class="eta-main"><b id="etaBig">--</b><span id="etaUnit">載入中…</span></div>
+    <div class="eta-sub" id="etaSub"></div>
+    <div class="bar" id="bar"><i id="barFill"></i><span class="bar-truck" id="barTruck"></span><span class="bar-end"></span></div>
+    <div class="today" id="today"></div>
+  </section>
+  <section class="more">
+    <h2>附近的清運點<small>點一下改看那一班</small></h2>
+    <ul id="list" class="list" aria-live="polite"></ul>
+    <footer class="foot">
+      資料：臺北市政府資料開放平台・<span id="updated"></span>・地圖與超商位置 © OpenStreetMap contributors<br>
+      時間為排定時段，卡車位置依時刻表推算，實際可能早晚幾分鐘。超商商標屬各公司所有，本站與其無關。
+    </footer>
+  </section>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
